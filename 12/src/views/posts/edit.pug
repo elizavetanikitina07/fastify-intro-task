@@ -1,0 +1,23 @@
+extends ../layout/page
+
+block content
+  h1.mb-4 Редактирование поста
+
+  if errors && errors.length > 0
+    .alert.alert-danger
+      ul.mb-0
+        each error in errors
+          li= error
+
+  form(action=`/posts/${post.id}` method="post")
+    div.mb-3
+      label.form-label
+        | Название
+        input.form-control(type="text" name="title" value=post.title)
+    div.mb-3
+      label.form-label
+        | Текст
+      textarea.form-control(name="body")= post.body
+    div.d-flex.gap-2
+      input.btn.btn-primary(type="submit" value="Сохранить")
+      a.btn.btn-secondary(href="/posts") Отмена

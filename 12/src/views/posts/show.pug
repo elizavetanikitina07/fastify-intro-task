@@ -1,0 +1,11 @@
+extends ../layout/page
+
+block content
+  a.btn.btn-secondary.mb-3(href="/posts") ← К списку постов
+  
+  .card
+    .card-header.d-flex.justify-content-between.align-items-center
+      h2.mb-0= post.title
+      a.btn.btn-sm.btn-primary(href=`/posts/${post.id}/edit`) Редактировать
+    .card-body
+      p= post.body

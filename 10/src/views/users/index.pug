@@ -1,0 +1,17 @@
+extends ../layout/page
+
+block content
+  h1.mb-4 Список пользователей
+
+  table.table.table-striped
+    thead
+      tr
+        th Имя
+        th Email
+    tbody
+      each user in users
+        tr
+          td
+            
+            a(href=route('user', { id: user.id }))= user.userName
+          td= user.email

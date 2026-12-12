@@ -1,0 +1,23 @@
+doctype html
+html(lang="ru")
+  head
+    meta(charset="utf-8")
+    title= title || "Fastify App"
+    link(
+      rel="stylesheet"
+      href="/vendor/bootstrap/boootstrap.min.css"
+    )
+  body
+    header
+      nav
+        a(href="/") Главная
+        |  
+        a(href="/users") Пользователи
+
+    main.container.py-4
+      block content
+
+    footer.bg-light.border-top.py-3.mt-auto
+      .container.text-center.text-muted
+        | © 2026 Fastify App — 
+        a(href="https://github.com/" target="_blank" rel="noopener") Мой профиль на GitHub

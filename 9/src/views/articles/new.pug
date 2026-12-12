@@ -1,0 +1,22 @@
+extends ../layout/page
+
+block content
+  h1.mb-4 Новая статья
+
+  
+  if errors && errors.length > 0
+    .alert.alert-danger
+      ul.mb-0
+        each error in errors
+          li= error
+
+  form(action="/articles" method="post")
+    div.mb-3
+      label.form-label
+        | Название
+        input.form-control(type="text" name="title" value=title)
+    div.mb-3
+      label.form-label
+        | Текст
+        textarea.form-control(name="text")= text
+    input.btn.btn-primary(type="submit" value="Создать")

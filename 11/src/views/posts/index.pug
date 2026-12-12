@@ -1,0 +1,22 @@
+extends ../layout/page
+
+block content
+  h1.mb-4 Список постов
+
+  ul.list-group.mb-4
+    each post in posts
+      li.list-group-item
+        a(href=`/posts/${post.id}`)= post.title
+
+  if posts.length > 0
+    nav(aria-label="Page navigation")
+      ul.pagination
+        li.page-item(class=(currentPage === 1 ? "disabled" : ""))
+          //- Добавлен префикс /posts
+          a.page-link(href=`/posts?page=${currentPage - 1}`) Назад
+        
+        li.page-item(class=(posts.length < 5 ? "disabled" : ""))
+          //- Добавлен префикс /posts
+          a.page-link(href=`/posts?page=${currentPage + 1}`) Вперед
+  else
+    p.text-muted Постов на этой странице нет.

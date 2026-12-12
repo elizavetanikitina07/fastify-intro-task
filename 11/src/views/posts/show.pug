@@ -1,0 +1,10 @@
+extends ../layout/page
+
+block content
+  a.btn.btn-secondary.mb-3(href="/posts") ← К списку постов
+  
+  .card
+    .card-header
+      h2.mb-0= post.title
+    .card-body
+      p= post.body

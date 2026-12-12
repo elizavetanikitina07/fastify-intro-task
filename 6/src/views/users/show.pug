@@ -1,0 +1,11 @@
+extends ../layout/page
+
+block content
+  a(href="/users") ← К списку
+  dl
+    dt ID
+    dd= user.id
+    dt Имя
+    dd= user.username
+    dt Email
+    dd= user.email

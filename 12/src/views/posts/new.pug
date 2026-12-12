@@ -1,0 +1,17 @@
+extends ../layout/page
+
+block content
+  h1.mb-4 Создание поста
+
+  form(action="/posts" method="post")
+    div.mb-3
+      label.form-label
+        | Название
+        input.form-control(type="text" name="title")
+    div.mb-3
+      label.form-label
+        | Текст
+      textarea.form-control(name="body")
+    div.d-flex.gap-2
+      input.btn.btn-primary(type="submit" value="Создать")
+      a.btn.btn-secondary(href="/posts") Отмена

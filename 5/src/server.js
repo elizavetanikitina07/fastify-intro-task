@@ -8,9 +8,25 @@ export default async () => {
 
   const users = getUsers();
 
-  // BEGIN (write your solution here)
+  await app.register(view, {
+    engine: { pug },
+    root: "src/views",
+  });
 
-  // END
+  app.get("/users", async (request, reply) => {
+    return reply.view("users/index.pug", { users });
+  });
+
+  app.get("/users/:id", async (request, reply) => {
+    const { id } = request.params;
+    const user = users.find((u) => u.id === id);
+
+    if (!user) {
+      return reply.code(404).type("text/plain").send("User not found");
+    }
+
+    return reply.view("users/show.pug", { user });
+  });
 
   return app;
 };

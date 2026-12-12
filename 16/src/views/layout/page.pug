@@ -1,0 +1,12 @@
+html
+  head
+    title My Site
+    block header
+      p
+        a(href='/') Главная
+  body
+    each message in flash.success || []
+      p.alert.alert-success= message
+    each message in flash.error || []
+      p.alert.alert-danger= message
+    block content

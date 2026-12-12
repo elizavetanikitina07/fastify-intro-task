@@ -1,0 +1,33 @@
+extends ../layout/page
+
+block content
+  h1.mb-4 Список пользователей
+
+  form.mb-4(action="/users" method="GET")
+    .input-group
+      input.form-control(
+        type="text" 
+        name="term" 
+        placeholder="Поиск по имени..." 
+        value=term
+      )
+      button.btn.btn-primary(type="submit") Найти
+
+  if users.length > 0
+    table.table.table-striped
+      thead
+        tr
+          th #
+          th Имя
+          th Email
+          th Действие
+      tbody
+        each user, index in users
+          tr
+            td= index + 1
+            td= user.username
+            td= user.email
+            td
+              a(href=`/users/${user.id}`) Просмотр
+  else
+    p.text-muted Ничего не найдено.

@@ -1,9 +1,28 @@
-import generateUsers, { decrypt } from "../utils.js";
+import getUsers, { decrypt } from '../utils.js';
 
-export default (app) => {
-  const users = generateUsers();
+const users = getUsers();
 
-  // BEGIN (write your solution here)
+export default async (fastify) => {
+  fastify.get('/sessions/new', async (req, reply) => {
+    return reply.view('src/views/sessions/new', { error: null });
+  });
 
-  // END
+  fastify.post('/sessions', async (req, reply) => {
+    const { username, password } = req.body;
+    const user = users.find((u) => u.username === username);
+
+    if (!user || decrypt(user.password) !== password) {
+      return reply.code(422).view('src/views/sessions/new', {
+        error: 'Wrong username or password',
+      });
+    }
+
+    req.session.username = user.username;
+    return reply.redirect('/');
+  });
+
+  fastify.post('/sessions/delete', async (req, reply) => {
+    req.session.destroy();
+    return reply.redirect('/');
+  });
 };
